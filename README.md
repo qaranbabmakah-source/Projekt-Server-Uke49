@@ -234,6 +234,117 @@ Jeg kontrollerte at CLIENT01 vises i riktig OU.
 
 Resultat: OU-strukturen er opprettet, og CLIENT01 ligger i Datamaskiner.
 
+## Steg 2 – brukere
+
+<img width="2554" height="1379" alt="image" src="https://github.com/user-attachments/assets/211346d8-a7dd-4fcf-a983-8379f9ad6beb" />
+
+Jeg opprettet fire testbrukere i Active Directory på SERVER01.
+
+## Administrasjon:
+
+Test Admin01 (adm01)
+
+Test Admin02 (adm02)
+
+## Support:
+
+Test Support01 (support01)
+
+Test Support02 (support02)
+
+Jeg brukte en fast navnestandard og valgte at brukerne må endre passord ved første pålogging.
+
+Jeg kontrollerte brukerne og OU-plasseringen med Get-ADUser.
+
+Deretter brukte jeg Get-ADPrincipalGroupMembership for å kontrollere gruppemedlemskap.
+
+Resultat:
+
+Alle fire brukerne ligger i riktig OU og er bare medlemmer av Domain Users. Ingen av testbrukerne er medlemmer av privilegerte administratorgrupper.
+
+## Steg 3 – globale grupper
+
+<img width="2560" height="1382" alt="image" src="https://github.com/user-attachments/assets/7608e0e9-49ab-49ac-b8ab-c165bccda516" />
+
+<img width="2551" height="1388" alt="image" src="https://github.com/user-attachments/assets/325dcacb-48cf-4e42-a3b7-43aa5ae9aa1e" />
+
+<img width="2560" height="1400" alt="image" src="https://github.com/user-attachments/assets/3007549d-53cb-4bce-86cb-bfe9c11c1b39" />
+
+Jeg opprettet to globale sikkerhetsgrupper i Active Directory på SERVER01.
+
+Gruppene ble opprettet i Bedrift → Grupper.
+
+GG-Administrasjon:
+
+Test Admin01 (adm01)
+
+Test Admin02 (adm02)
+
+GG-Support:
+
+Test Support01 (support01)
+
+Test Support02 (support02)
+
+Jeg la brukerne til i riktig gruppe via Active Directory Users and Computers.
+
+Deretter kontrollerte jeg gruppemedlemmene med PowerShell:
+
+Get-ADGroupMember GG-Administrasjon
+
+Get-ADGroupMember GG-Support
+
+Resultat:
+
+Begge kommandoene fungerte. Hver gruppe inneholder de to riktige testbrukerne.
+
+## Stoppregel – sjekkpunkt 2
+
+<img width="2555" height="1370" alt="image" src="https://github.com/user-attachments/assets/520deca1-33a0-4fc6-9bc2-4b5e9089a454" />
+
+Stoppregel – Sjekkpunkt 2
+
+Jeg har opprettet en OU-struktur i Active Directory.
+
+## Forskjellen mellom OU og sikkerhetsgruppe:
+
+En OU brukes til å organisere brukere og datamaskiner og til å knytte Group Policy til riktig sted.
+
+En sikkerhetsgruppe brukes til å samle brukere og tildele tilgang til ressurser.
+
+En OU gir ikke tilgang til filer i seg selv.
+
+## Plassering i Active Directory:
+
+CLIENT01 ligger i Bedrift → Datamaskiner.
+
+adm01 og adm02 ligger i Bedrift → Brukere → Administrasjon.
+
+support01 og support02 ligger i Bedrift → Brukere → Support.
+
+GG-Administrasjon og GG-Support ligger i Bedrift → Grupper.
+
+Jeg kontrollerte gruppemedlemmene med Get-ADGroupMember.
+
+Resultat: OU-strukturen, brukerne og gruppene er opprettet og kontrollert. Stoppregelen for Sjekkpunkt 2 er oppfylt.
+
+## Videre utforskning – sjekkpunkt 2
+
+### Ny avdeling – Økonomi (planlagt)
+
+Jeg har planlagt en ny avdeling som heter Økonomi.
+
+OU: Økonomi
+Testbrukere: okonomi01 og okonomi02
+Sikkerhetsgruppe: GG-Økonomi
+
+Avdelingen er ikke opprettet i Active Directory. Planen kan brukes i prøveeksamen.
+
+
+
+
+
+
 
 
 
