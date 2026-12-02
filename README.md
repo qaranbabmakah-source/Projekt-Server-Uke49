@@ -340,6 +340,182 @@ Sikkerhetsgruppe: GG-Økonomi
 
 Avdelingen er ikke opprettet i Active Directory. Planen kan brukes i prøveeksamen.
 
+## Sjekkpunkt 3 – gruppebasert filtilgang og AGDLP
+
+## Steg 1 – domenelokale ressursgrupper
+
+<img width="2555" height="1391" alt="image" src="https://github.com/user-attachments/assets/0bc6c5c0-738e-48be-8961-59ddd4e69ad8" />
+
+Jeg opprettet to domenelokale sikkerhetsgrupper i Active Directory:
+
+DL-Felles-Administrasjon-RW
+
+DL-Felles-Support-RW
+
+Begge gruppene ble opprettet under Bedrift → Grupper med Group scope = Domain local og Group type = Security.
+
+Jeg brukte AGDLP-prinsippet:
+
+Account → Global Group → Domain Local Group → Permission
+
+Jeg la GG-Administrasjon inn i DL-Felles-Administrasjon-RW og GG-Support inn i DL-Felles-Support-RW.
+
+Jeg kontrollerte medlemskapene med PowerShell:
+
+Get-ADGroupMember DL-Felles-Administrasjon-RW
+
+Get-ADGroupMember DL-Felles-Support-RW
+
+Resultat:
+
+Begge kommandoene viste riktig global gruppe som medlem av den domenelokale gruppen.
+
+## Steg 2 – opprett og del en ressurs
+
+<img width="1061" height="903" alt="image" src="https://github.com/user-attachments/assets/fde0e835-50e8-45dc-a37d-b7de79147602" />
+
+
+<img width="2560" height="1379" alt="image" src="https://github.com/user-attachments/assets/ba3dc9a9-b5cd-477b-825d-3897004908e6" />
+
+<img width="1018" height="857" alt="image" src="https://github.com/user-attachments/assets/52e93550-ad1b-4f5b-8be7-598637105bf8" />
+
+Jeg opprettet en delt mappe på SERVER01 for å teste gruppebasert filtilgang med AGDLP-prinsippet.
+
+Dette har jeg gjort:
+
+Opprettet mappen C:\Felles på SERVER01.
+
+Delt mappen på nettverket som \\SERVER01\Felles.
+
+Opprettet og brukt domenelokale sikkerhetsgrupper:
+
+DL-Felles-Administrasjon-RW
+
+DL-Felles-Support-RW
+
+Tildelt gruppene Change og Read i delingstillatelsene.
+
+Tildelt gruppene Modify i NTFS-tillatelsene.
+
+Kontrollert at globale grupper er medlemmer av riktige domenelokale grupper.
+
+Testet tilgang fra CLIENT01 med domenebrukerne adm03 og support01.
+
+Resultat:
+
+Begge brukerne fikk åpnet den delte mappen og opprettet testmapper. Brukeren adm03 kunne også slette testmappen.
+
+Tilgangen ble gitt gjennom sikkerhetsgrupper i stedet for direkte til enkeltbrukere.
+
+AGDLP:
+
+Account → Global Group → Domain Local Group → Permission
+
+## Steg 3 – test både tillatelse og avslag
+
+<img width="1080" height="960" alt="image" src="https://github.com/user-attachments/assets/f4b8c817-f631-4a1e-99c7-58d11eaa1122" />
+
+Jeg testet tilgang til den delte mappen \\SERVER01.fjordtek.test\Felles fra CLIENT01.
+
+Tillatt tilgang:
+
+adm03 fikk tilgang til mappen og kunne opprette og slette en testmappe.
+
+support01 fikk tilgang til mappen og kunne opprette en testmappe.
+
+Avvist tilgang:
+
+support03 var kun medlem av Domain Users.
+
+support03 fikk feilmeldingen om manglende tillatelse ved forsøk på å åpne Felles.
+
+Resultat:
+
+Testene viser at gruppebasert tilgang fungerer. Brukere i riktige ressursgrupper får tilgang, mens brukeren uten nødvendig gruppemedlemskap blir avvist.
+
+## Steg 4 – les rettighetskjeden
+
+<img width="257" height="742" alt="image" src="https://github.com/user-attachments/assets/a8188fd4-8d09-482e-b8da-24c565baf29d" />
+
+Jeg har brukt AGDLP-prinsippet for å styre tilgangen til den delte mappen Felles på SERVER01.
+
+Rettighetskjede for Support:
+
+support01 → GG-Support → DL-Felles-Support-RW → Modify → \\SERVER01.fjordtek.test\Felles
+
+Account: support01 er en domenebruker i fjordtek.test.
+
+Global Group: GG-Support samler brukere som tilhører Support-avdelingen.
+
+Domain Local Group: DL-Felles-Support-RW er ressursgruppen som får tilgang til den delte mappen.
+
+Permission: DL-gruppen har Change og Read som delingstillatelser og Modify som NTFS-tillatelse.
+
+Delt mappe: Felles ligger på SERVER01 og er tilgjengelig via \\SERVER01.fjordtek.test\Felles.
+
+Rettighetskjede for Administrasjon:
+
+adm03 → GG-Administrasjon → DL-Felles-Administrasjon-RW → Modify → \\SERVER01.fjordtek.test\Felles
+
+Test av tilgang:
+
+Jeg testet mappen fra CLIENT01. Brukerne support01 og adm03 fikk tilgang. support03 var ikke medlem av de nødvendige gruppene og fikk derfor avslag.
+
+Konklusjon:
+
+Brukerne får ikke rettigheter direkte. Tilgangen styres gjennom globale grupper og domenelokale ressursgrupper. Dette gjør administrasjon av rettigheter enklere og mer oversiktlig.
+
+## Stoppregel – sjekkpunkt 3
+
+<img width="1013" height="870" alt="image" src="https://github.com/user-attachments/assets/cadf9fda-a262-4a87-9987-370123319287" />
+
+
+<img width="1080" height="960" alt="image" src="https://github.com/user-attachments/assets/7ab905c9-0a78-44eb-bad8-75a55f999501" />
+
+Positiv test:
+
+Jeg logget inn på CLIENT01 med domenebrukeren support01 og åpnet \\SERVER01.fjordtek.test\Felles.
+
+Brukeren fikk tilgang og kunne opprette en testmappe.
+
+Negativ test:
+
+Jeg logget inn med support03 og forsøkte å åpne den samme delte mappen.
+
+Brukeren fikk feilmeldingen om manglende tilgang.
+
+Hvorfor ble resultatene forskjellige?
+
+support01 er medlem av GG-Support, som er medlem av DL-Felles-Support-RW. Den domenelokale gruppen har tilgang til Felles.
+
+support03 er bare medlem av Domain Users og mangler medlemskap i gruppene som gir tilgang.
+
+Dette viser at AGDLP-prinsippet fungerer som forventet.
+
+### Videre utforskning – Sjekkpunkt 3
+
+#### Rettighetsmatrise
+
+| Ressursgruppe | Share permissions | NTFS permissions | Effektiv tilgang |
+|---|---|---|---|
+| DL-Felles-Administrasjon-RW | Change, Read | Modify | Lese, opprette, endre og slette |
+| DL-Felles-Support-RW | Change, Read | Modify | Lese, opprette, endre og slette |
+| Bruker uten medlemskap i ressursgruppene | Ingen tildelt tilgang | Ingen tildelt tilgang | Avvist |
+
+#### Forskjellen mellom Share og NTFS
+
+Share permissions gjelder når en delt mappe åpnes over nettverket.
+
+NTFS permissions styrer tilgang til filer og mapper på filsystemet.
+
+Ved tilgang over nettverket gjelder begge tillatelsessettene. Den mest begrensende kombinasjonen avgjør hva brukeren får gjøre.
+
+#### Resultat
+
+Jeg har dokumentert rettighetene for Felles-mappen på SERVER01 og testet at en bruker med riktig gruppemedlemskap får tilgang, mens en bruker uten medlemskap får avslag.
+
+
+
 
 
 
