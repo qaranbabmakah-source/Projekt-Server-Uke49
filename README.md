@@ -514,6 +514,170 @@ Ved tilgang over nettverket gjelder begge tillatelsessettene. Den mest begrensen
 
 Jeg har dokumentert rettighetene for Felles-mappen på SERVER01 og testet at en bruker med riktig gruppemedlemskap får tilgang, mens en bruker uten medlemskap får avslag.
 
+## Sjekkpunkt 4 – Group Policy og sentral administrasjon
+
+## Steg 1 – lag en tydelig GPO
+
+<img width="2556" height="1366" alt="image" src="https://github.com/user-attachments/assets/dc61a6c7-c1d4-4d06-9beb-bbaa4747b9b2" />
+
+<img width="1056" height="884" alt="image" src="https://github.com/user-attachments/assets/4de37cf8-09a6-498c-8cd1-0662cb6c7709" />
+
+<img width="1052" height="915" alt="image" src="https://github.com/user-attachments/assets/fb27e76f-1381-4b89-93a8-9a17a524186c" />
+
+Jeg opprettet en Group Policy Object (GPO) på SERVER01 for å administrere CLIENT01 sentralt.
+
+Dette har jeg gjort:
+
+Opprettet GPO-en GPO-CLIENT01-Sikkerhet.
+
+Koblet GPO-en til OU-en Bedrift → Datamaskiner.
+
+Konfigurert Interactive logon: Machine inactivity limit til 600 sekunder (10 minutter).
+
+Kjørte gpupdate /force på CLIENT01.
+
+Kontrollerte med gpresult /r /scope computer at GPO-en ble brukt på CLIENT01.
+
+Kontrollerte innstillingen med reg query og fikk verdien 0x258, som tilsvarer 600 sekunder.
+
+Resultat:
+
+GPO-en ble brukt på CLIENT01, og innstillingen for automatisk låsing etter 10 minutter uten aktivitet ble bekreftet.
+
+Dette viser at CLIENT01 kan administreres sentralt gjennom Group Policy i domenet fjordtek.test.
+
+Skjermbilder:
+
+gpresult /r /scope computer – viser at GPO-CLIENT01-Sikkerhet er brukt.
+
+reg query – viser InactivityTimeoutSecs = 0x258.
+
+## Steg 2 – verifiser fra klienten
+
+<img width="1071" height="907" alt="image" src="https://github.com/user-attachments/assets/b3ee3edd-64e2-4b65-a6c5-ca814943e2e0" />
+
+Jeg kontrollerte Group Policy på CLIENT01.
+
+Dette har jeg gjort:
+
+Kjørte gpupdate /force for å oppdatere Group Policy.
+
+Fikk bekreftet at både Computer Policy og User Policy ble oppdatert.
+
+Kjørte gpresult /r /scope computer for å kontrollere hvilke GPO-er som gjelder.
+
+Bekreftet at GPO-CLIENT01-Sikkerhet stod under Applied Group Policy Objects.
+
+Kontrollerte at CLIENT01 ligger i OU-en Bedrift → Datamaskiner.
+
+Resultat:
+
+GPO-en GPO-CLIENT01-Sikkerhet ble brukt på CLIENT01.
+
+gpresult bekrefter at policyen gjelder for datamaskinen.
+
+Ved feil kontrolleres:
+
+DNS → riktig bruker/maskin → riktig OU → GPO-link → User/Computer Configuration → gpresult.
+
+## Steg 3 – se på kontosikkerhet
+
+<img width="2558" height="1378" alt="image" src="https://github.com/user-attachments/assets/b534ff41-3e2e-401b-839d-d5315eef7636" />
+
+<img width="2553" height="1374" alt="image" src="https://github.com/user-attachments/assets/9321c462-e5c3-43ba-b5cb-4eb018726c24" />
+
+<img width="2547" height="1355" alt="image" src="https://github.com/user-attachments/assets/717226c8-6180-4d15-a77c-a61fefe1b2bd" />
+
+Jeg undersøkte domenets passordpolicy, kontolåsepolicy og medlemskap i Domain Admins på SERVER01.
+
+Dette har jeg gjort:
+
+Åpnet Default Domain Policy i Group Policy Management.
+
+Kontrollerte passordpolicyen:
+
+Passordhistorikk: 24 passord.
+
+Maksimal passordalder: 42 dager.
+
+Minimal passordalder: 1 dag.
+
+Minimum passordlengde: 7 tegn.
+
+Krav til passordkompleksitet: Aktivert.
+
+Reversibel passordlagring: Deaktivert.
+
+Kontrollerte Account Lockout Policy og fant at terskelen var satt til 0 ugyldige påloggingsforsøk.
+
+Kontrollerte gruppen Domain Admins i Active Directory Users and Computers.
+
+Bekreftet at Administrator var det eneste direkte medlemmet av Domain Admins.
+
+Resultat:
+
+Passordpolicyen stiller krav til passord og bidrar til å beskytte brukerkontoer.
+
+Kontolåsepolicyen har terskel 0, som betyr at automatisk kontolåsing ved feil passordforsøk ikke er aktivert gjennom denne innstillingen.
+
+Kontrollen av Domain Admins viser at vanlige testbrukere ikke er direkte medlemmer av gruppen.
+
+Dette støtter prinsippet om minste privilegium, der brukere bare skal ha rettighetene de trenger.
+
+Ingen policyverdier ble endret.
+
+## Stoppregel – sjekkpunkt 4
+
+<img width="1031" height="892" alt="image" src="https://github.com/user-attachments/assets/810eced7-2943-4fd8-84d5-2c37790352df" />
+
+Jeg opprettet GPO-en GPO-CLIENT01-Sikkerhet på SERVER01 og koblet den til OU-en Bedrift → Datamaskiner.
+
+Jeg kjørte gpupdate /force på CLIENT01 og kontrollerte resultatet med gpresult /r /scope computer.
+
+GPO-en ble vist under Applied Group Policy Objects.
+
+Jeg bekreftet også at innstillingen for automatisk låsing var satt til 600 sekunder (10 minutter).
+
+Hvorfor er OU-plassering viktig?
+
+En GPO gjelder for datamaskiner eller brukere innenfor området den er koblet til, med hensyn til arv og filtrering.
+
+CLIENT01 ligger i OU-en Datamaskiner og mottar derfor GPO-en som er koblet til denne OU-en.
+
+Hvis CLIENT01 flyttes til en OU der GPO-en ikke gjelder, kan maskinen miste denne innstillingen.
+
+Resultat:
+
+GPO-en er verifisert fra CLIENT01, og betydningen av riktig OU-plassering er forklart.
+
+Stoppregelen for Sjekkpunkt 4 er oppfylt.
+
+## Videre utforskning – sjekkpunkt 4
+
+<img width="1038" height="893" alt="image" src="https://github.com/user-attachments/assets/fac20538-d63f-40e4-a814-e2198446e1d5" />
+
+Jeg opprettet en HTML-rapport på CLIENT01 med kommandoen:
+
+gpresult /h C:\GPO-Rapport.html /f
+
+Jeg åpnet rapporten i Microsoft Edge uten internettforbindelse.
+
+Resultat:
+
+Rapporten viste CLIENT01 i domenet fjordtek.test.
+
+CLIENT01 lå i OU-en Bedrift → Datamaskiner.
+
+GPO-CLIENT01-Sikkerhet og Default Domain Policy var registrert under brukte gruppepolicyobjekter.
+
+Gruppepolicybehandlingen viste status «Vellykket».
+
+HTML-rapporten bekrefter at GPO-en gjelder for CLIENT01.
+
+
+
+
+
 
 
 
