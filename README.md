@@ -1038,6 +1038,27 @@ Jeg trengte ikke å endre noe fordi alle tjenestene allerede kjørte og var satt
 
 <img width="2552" height="1396" alt="image" src="https://github.com/user-attachments/assets/4d08e75a-d113-4583-9607-1e39d5cf8711" />
 
+## Backup før større endringer
+
+Før jeg gjør større endringer i et produksjonsmiljø, ville jeg tatt backup av:
+
+Active Directory, inkludert brukere og grupper.
+
+DNS-innstillinger.
+
+Gruppepolicyer (GPO).
+
+Delte mapper, filer og tilgangsrettigheter.
+
+System State på serveren.
+
+Virtuelle maskiner i Hyper-V.
+
+Jeg ville også sjekket at backupen fungerer og at dataene kan gjenopprettes.
+
+Backup er viktig fordi jeg kan gjenopprette systemet hvis noe går galt under en endring. Dette kan redusere nedetid og hindre tap av data.
+
+
 
 
 
