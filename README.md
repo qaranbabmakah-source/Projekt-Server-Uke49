@@ -675,6 +675,180 @@ Gruppepolicybehandlingen viste status «Vellykket».
 HTML-rapporten bekrefter at GPO-en gjelder for CLIENT01.
 
 
+## Sjekkpunkt 5 – logging, sikkerhet og systematisk feilsøking
+
+## Steg 1 – Event Viewer
+
+<img width="1038" height="885" alt="image" src="https://github.com/user-attachments/assets/45a5e992-eb1d-4a96-8664-7005f45b6387" />
+
+<img width="1047" height="873" alt="image" src="https://github.com/user-attachments/assets/4c6f034b-257e-453f-9c71-8c0a3376917d" />
+
+Jeg undersøkte sikkerhetslogger på både SERVER01 og CLIENT01.
+
+Dette har jeg gjort:
+
+Åpnet Event Viewer på SERVER01 via Server Manager → Tools.
+
+Gikk til Windows Logs → Security og undersøkte påloggingshendelser.
+
+Åpnet Hendelsesliste (Event Viewer) på CLIENT01.
+
+Gikk til Windows-logger → Sikkerhet.
+
+Brukte Filtrer gjeldende logg for å finne hendelses-ID 4624.
+
+Kontrollerte kontonavn, tidspunkt, datamaskin og påloggingstype.
+
+Resultat:
+
+Datamaskin: CLIENT01.fjordtek.test
+
+Bruker: FJORDTEK\Administrator
+
+Hendelses-ID: 4624
+
+Tidspunkt: 03.12.2026 kl. 11:45:04
+
+Påloggingstype: 7 (opplåsing av en eksisterende Windows-økt)
+
+Status: Vellykket pålogging
+
+Konklusjon:
+
+Sikkerhetsloggen viste hvilken konto som låste opp Windows-økten, når hendelsen skjedde og at den var vellykket.
+
+Event Viewer gir sporbarhet og er nyttig ved sikkerhetskontroll og systematisk feilsøking.
+
+## Steg 2 – enkel sikkerhetskontroll
+
+<img width="1113" height="1064" alt="image" src="https://github.com/user-attachments/assets/43a93d7b-1da0-4107-a5c5-364c47514c0f" />
+
+Medlemskap i privilegerte grupper
+
+Jeg kontrollerte gruppen Domain Admins på SERVER01 ved hjelp av PowerShell. Resultatet viste at kun Administrator var medlem av gruppen.
+
+Windows Firewall-profil
+
+Jeg kontrollerte Windows Firewall på SERVER01. Alle tre brannmurprofilene (Domain, Private og Public) var aktivert.
+
+Passord-/kontolåsepolicy
+
+Jeg kontrollerte domenets passordpolicy. Minimum passordlengde var 7 tegn, og kompleksitetskrav var aktivert. LockoutThreshold var satt til 0, noe som betyr at brukerkontoer ikke blir låst etter gjentatte mislykkede påloggingsforsøk.
+
+Vurdering av funn
+
+Jeg anbefaler å endre kontolåsepolicyen slik at brukerkontoer låses midlertidig etter for eksempel fem mislykkede påloggingsforsøk. Dette kan redusere risikoen for passordangrep. Jeg dokumenterer funnet og anbefalingen uten å endre innstillingene før det er godkjent.
+
+## Steg 3 – kontrollert feil
+
+<img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/0285239e-02f6-4195-924d-0392e59a189b" />
+Figur: Feilsøking av simulert DNS-feil på CLIENT01, før og etter bruk av riktig DNS-server.
+
+Jeg valgte å simulere en DNS-feil på CLIENT01 ved hjelp av PowerShell.
+
+Symptom:
+DNS-oppslaget mislyktes, og jeg fikk feilmeldingen «DNS request timed out».
+
+Hypotese:
+Jeg antok at problemet skyldtes bruk av feil DNS-server.
+
+Test:
+Jeg utførte et DNS-oppslag mot feil DNS-server med IP-adressen 192.0.2.1.
+
+Funn:
+DNS-serveren svarte ikke, og oppslaget returnerte ingen IP-adresser for SERVER01.
+
+Løsning:
+Jeg brukte riktig DNS-server med IP-adressen 192.168.1.104 i kommandoen.
+
+Ny test:
+Jeg utførte DNS-oppslaget på nytt. Oppslaget returnerte IP-adressene 192.168.1.104 og 172.22.50.1 for SERVER01. Dette viser at navneoppslaget fungerer med riktig DNS-server, selv om det fortsatt vises en innledende timeout.
+
+Konklusjon:
+Den simulerte DNS-feilen ble løst ved å bruke riktig DNS-server i testen. Nettverksinnstillingene på CLIENT01 ble ikke endret.
+
+## Stoppregel – sjekkpunkt 5
+
+<img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/2760b788-aab3-4d8f-905d-2b1ee0933b5a" />
+
+Jeg har gjennomført og dokumentert følgende:
+
+En relevant logghendelse med hendelses-ID 4624 på CLIENT01.
+
+En sikkerhetskontroll av privilegerte grupper, Windows Firewall og passord-/kontolåsepolicy.
+
+Systematisk feilsøking av en simulert DNS-feil på CLIENT01.
+
+Feilsøkingen ble dokumentert med symptom, hypotese, test, funn, løsning og ny test. Den nye testen bekreftet at navneoppslaget fungerte med riktig DNS-server, selv om en innledende timeout fortsatt ble vist. Nettverksinnstillingene ble ikke endret.
+
+## Videre utforskning – sjekkpunkt 5
+
+<img width="2549" height="1377" alt="image" src="https://github.com/user-attachments/assets/5fd87ba7-d21b-4bc2-8139-c843a454bc57" />
+
+<img width="2540" height="1401" alt="image" src="https://github.com/user-attachments/assets/2cdd5894-4b7e-4ef0-ad3b-a7bef46e108b" />
+
+<img width="1047" height="866" alt="image" src="https://github.com/user-attachments/assets/9824395c-555d-4d27-a432-2c79bef4254d" />
+
+Get-WinEvent – filtrering av hendelser
+
+Jeg brukte PowerShell på SERVER01 for å filtrere sikkerhetsloggen med kommandoen Get-WinEvent. Jeg filtrerte på hendelses-ID 4624, som viser vellykkede pålogginger.
+
+Resultatet viste tidspunkt, hendelses-ID, kontonavn og påloggingstype. Jeg fant blant annet en nettverkspålogging (Logon Type 3) med Kerberos-autentisering.
+
+Dette viser hvordan PowerShell kan brukes til å undersøke sikkerhetshendelser uten å åpne Event Viewer.
+
+ PowerShell-rapport over brukere
+
+Jeg brukte følgende kommando på SERVER01:
+
+Get-ADUser -Filter * | Select-Object Name, SamAccountName, Enabled
+
+Resultatet viste 10 brukerkontoer i Active Directory. Åtte kontoer var aktivert, mens Guest og krbtgt var deaktivert.
+
+Rapporten gir en enkel oversikt over brukerkontoer, brukernavn og kontostatus. Dette er nyttig for administrasjon og sikkerhetskontroll.
+
+ Kontrollert DNS-feil og teknisk fasit
+
+Jeg simulerte en DNS-feil på CLIENT01 uten å endre nettverksinnstillingene.
+
+Symptom: DNS-oppslaget mislyktes.
+
+Hypotese: Feil DNS-server ble brukt.
+
+Test: Jeg utførte et DNS-oppslag mot 192.0.2.1.
+
+Funn: DNS-serveren svarte ikke, og forespørselen fikk timeout.
+
+Løsning: Jeg brukte riktig DNS-server, 192.168.1.104.
+
+Ny test: DNS-oppslaget returnerte IP-adressene 192.168.1.104 og 172.22.50.1. Det kom først en timeout-melding, men navneoppslaget ga deretter riktig resultat.
+
+Den tekniske fasiten til medeleven er å kontrollere hvilken DNS-server som brukes, benytte riktig DNS-server og gjennomføre et nytt DNS-oppslag.
+
+Konklusjon
+
+Gjennom disse oppgavene har jeg fått erfaring med filtrering av sikkerhetslogger, rapportering av brukerkontoer og systematisk feilsøking. Jeg har også dokumentert hvordan en kontrollert DNS-feil kan undersøkes og testes på nytt uten å endre systemets nettverksinnstillinger.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
