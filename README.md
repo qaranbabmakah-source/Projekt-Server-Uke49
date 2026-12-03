@@ -830,7 +830,39 @@ Konklusjon
 Gjennom disse oppgavene har jeg fått erfaring med filtrering av sikkerhetslogger, rapportering av brukerkontoer og systematisk feilsøking. Jeg har også dokumentert hvordan en kontrollert DNS-feil kan undersøkes og testes på nytt uten å endre systemets nettverksinnstillinger.
 
 
+## Sjekkpunkt 6 – kontrollert restart og helsesjekk
 
+## Steg 1 – dokumenter status før restart
+
+<img width="1031" height="896" alt="image" src="https://github.com/user-attachments/assets/44e4aa12-d020-4aa7-9183-c2511711ead7" />
+
+<img width="1031" height="880" alt="image" src="https://github.com/user-attachments/assets/1beed88e-c14a-4e66-9271-de7c40743813" />
+
+<img width="1057" height="878" alt="image" src="https://github.com/user-attachments/assets/4c84672e-f9e1-4e4e-b73f-6f1a9072dd9a" />
+
+eg kontrollerte DNS, domenepålogging, filressurs og GPO på CLIENT01 før omstart av SERVER01.
+
+DNS:
+
+Jeg brukte nslookup server01.fjordtek.test. Det kom en DNS-timeout i starten, men oppslaget returnerte de riktige IP-adressene 192.168.1.104 og 172.22.50.1.
+
+Domenepålogging:
+
+Jeg brukte whoami og nltest /dsgetdc:fjordtek.test. Resultatet viste at jeg var logget inn som fjordtek\adm02, og at CLIENT01 fant domenekontrolleren SERVER01.
+
+Filressurs:
+
+Jeg åpnet \\SERVER01\Felles fra CLIENT01. Jeg fikk tilgang til den delte mappen og kunne se mappen Test-Support01.
+
+GPO:
+
+Jeg brukte gpresult /r /scope computer for å kontrollere Group Policy. Resultatet viste at GPO-CLIENT01-Sikkerhet og Default Domain Policy var brukt på CLIENT01.
+
+Resultat:
+
+Alle fire kontrollene er gjennomført før omstart. DNS-oppslaget fungerte til tross for en timeout i starten. Jeg har dokumentert resultatene med skjermbilder, slik at jeg kan sammenligne status før og etter omstart av SERVER01.
+
+## Steg 2 – restart SERVER01
 
 
 
