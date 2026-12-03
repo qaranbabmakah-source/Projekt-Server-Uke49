@@ -1,5 +1,8 @@
-# Prosjekt Server – Uke 49
-## Infrastruktur, Active Directory og drift
+# FjordTek – Serverinfrastruktur
+
+## Windows Server, Active Directory, nettverk, sikkerhet og drift
+
+**Prosjekt – Uke 49**
 
 ## Sjekkpunkt 0 – Planlegging
 
