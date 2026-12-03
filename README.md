@@ -8,11 +8,17 @@
 ### Nettverksplan
 
 Servernavn:** SERVER01
+
 Klientnavn:** CLIENT01
+
 Domenenavn:** fjordtek.test
+
 Intern IP-adresse:** 172.22.50.1
+
 Ekstern IP-adresse:** 192.168.1.104
+
 Subnettmaske:** 255.255.255.0
+
 Gateway:** 192.168.1.1
 
 ### Serverroller og klient
@@ -1058,6 +1064,10 @@ Jeg ville også sjekket at backupen fungerer og at dataene kan gjenopprettes.
 
 Backup er viktig fordi jeg kan gjenopprette systemet hvis noe går galt under en endring. Dette kan redusere nedetid og hindre tap av data.
 
+
+## Sjekkpunkt 7 – sluttkontroll 
+
+## Oppdatert arkitekturdiagram
 
 
 
