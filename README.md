@@ -3,7 +3,8 @@
 
 ## Sjekkpunkt 0 – Planlegging
 
-<img width="201" height="453" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/599ad189-4037-468d-b0fd-65faba55a135" />
+<img width="212" height="452" alt="image" src="https://github.com/user-attachments/assets/68563b16-196a-43ab-9094-18352e368c31" />
+
 
 ### Nettverksplan
 
@@ -516,8 +517,7 @@ Brukerne får ikke rettigheter direkte. Tilgangen styres gjennom globale grupper
 
 ## Se skjermbildet nedenfor.
 
-<img width="257" height="742" alt="image" src="https://github.com/user-attachments/assets/a8188fd4-8d09-482e-b8da-24c565baf29d" />
-
+<img width="252" height="712" alt="image" src="https://github.com/user-attachments/assets/091eee52-97a9-4ca3-9099-d99c94b149a3" />
 
 ## Stoppregel – sjekkpunkt 3
 
@@ -1068,6 +1068,15 @@ Backup er viktig fordi jeg kan gjenopprette systemet hvis noe går galt under en
 ## Sjekkpunkt 7 – sluttkontroll 
 
 ## Oppdatert arkitekturdiagram
+
+Jeg har oppdatert arkitekturdiagrammet slik at det viser miljøet jeg har bygget. Diagrammet viser SERVER01, CLIENT01, nettverket, IP-adressene, domenet og de viktigste tjenestene.
+
+Jeg har også satt av plass til webserver og database, som kommer i prøveeksamen.
+
+## Se skjermbildet nedenfor.
+
+<img width="582" height="1072" alt="image" src="https://github.com/user-attachments/assets/4525509a-e7c2-4c28-86ee-a5bfe67539cd" />
+
 
 
 
