@@ -34,8 +34,6 @@ Jeg har meldt CLIENT01 inn i domenet `fjordtek.test` og kontrollert at den finne
 
 ## Steg 1 – navn og fast IPv4
 
-<img width="2560" height="1440" alt="Screenshot (1)" src="https://github.com/user-attachments/assets/a499af14-ee6b-455f-a238-d331d03bc4e8" />
-
 Jeg åpnet PowerShell på SERVER01 for å kontrollere servernavnet og nettverksinnstillingene. Først brukte jeg kommandoen hostname for å sjekke navnet på serveren. Resultatet var SERVER01.
 
 Deretter brukte jeg ipconfig /all for å kontrollere IP-adressene. Serveren har to faste IP-adresser. Den interne IP-adressen er 172.22.50.1, og den eksterne IP-adressen er 192.168.1.104. Subnettmasken er 255.255.255.0, og standard gateway på det eksterne nettverket er 192.168.1.1.
@@ -44,11 +42,13 @@ Til slutt brukte jeg Get-Date for å kontrollere dato og klokkeslett. Dette er v
 
 En server trenger fast IP-adresse slik at klientene alltid kan finne serveren og bruke tjenestene.
 
+## Se skjermbildet nedenfor.
+
+<img width="2560" height="1440" alt="Screenshot (1)" src="https://github.com/user-attachments/assets/a499af14-ee6b-455f-a238-d331d03bc4e8" />
+
+
 ## Steg 2 – installer AD DS og DNS
 
-<img width="2560" height="1440" alt="Screenshot (3)" src="https://github.com/user-attachments/assets/6d88a960-bdf8-4ec4-964b-18ce7fa96421" />
-
-<img width="2560" height="1440" alt="Screenshot (4)" src="https://github.com/user-attachments/assets/d8714047-d80e-4f59-99af-9a45c7e0d52e" />
 
 Jeg har installert Active Directory Domain Services (AD DS) og DNS på SERVER01.
 
@@ -60,13 +60,15 @@ Get-WindowsFeature AD-Domain-Services,DNS
 
 Resultatet viste at begge rollene hadde status Installed.
 
+## Se skjermbildet nedenfor.
+
+<img width="2560" height="1440" alt="Screenshot (3)" src="https://github.com/user-attachments/assets/6d88a960-bdf8-4ec4-964b-18ce7fa96421" />
+
+<img width="2560" height="1440" alt="Screenshot (4)" src="https://github.com/user-attachments/assets/d8714047-d80e-4f59-99af-9a45c7e0d52e" />
+
+
 ## Steg 3 – første helsesjekk etter omstart
 
-<img width="2560" height="1440" alt="Screenshot (5)" src="https://github.com/user-attachments/assets/e17b8a68-b833-412a-8e25-54ccb79c8073" />
-
-<img width="2560" height="1440" alt="Screenshot (8)" src="https://github.com/user-attachments/assets/9fbd8155-bb6d-4995-b083-e0d954880474" />
-
-<img width="2560" height="1440" alt="Screenshot (9)" src="https://github.com/user-attachments/assets/d3297c0d-2502-4bfc-a618-615b00e58166" />
 
 Jeg brukte PowerShell på SERVER01 for å kontrollere tjenestene.
 
@@ -80,13 +82,16 @@ Testene jeg kontrollerte viste Passed. Jeg så en advarsel i systemloggen og en 
 
 Resultatet viser at de viktigste domenetjenestene fungerer.
 
+## Se skjermbildet nedenfor.
+
+<img width="2560" height="1440" alt="Screenshot (5)" src="https://github.com/user-attachments/assets/e17b8a68-b833-412a-8e25-54ccb79c8073" />
+
+<img width="2560" height="1440" alt="Screenshot (8)" src="https://github.com/user-attachments/assets/9fbd8155-bb6d-4995-b083-e0d954880474" />
+
+<img width="2560" height="1440" alt="Screenshot (9)" src="https://github.com/user-attachments/assets/d3297c0d-2502-4bfc-a618-615b00e58166" />
+
+
 ## Steg 4 – undersøk domenet med PowerShell
-
-<img width="2560" height="1440" alt="Screenshot (10)" src="https://github.com/user-attachments/assets/a7d33c97-0755-40be-8072-f0c410cd2d25" />
-
-<img width="2560" height="1440" alt="Screenshot (11)" src="https://github.com/user-attachments/assets/8bba87f6-7c2e-4f41-a1e4-dc35187e2a6b" />
-
-<img width="2560" height="1440" alt="Screenshot (12)" src="https://github.com/user-attachments/assets/2584e633-5dfe-4f48-88fc-6cdc2a77a913" />
 
 Jeg brukte PowerShell på SERVER01 for å undersøke Active Directory.
 
@@ -106,9 +111,17 @@ Distinguished Name var DC=fjordtek,DC=test.
 
 Alle fire kommandoene fungerte.
 
-## Steg 5 – forbered CLIENT01
+## Se skjermbildet nedenfor.
 
-<img width="1870" height="2409" alt="image" src="https://github.com/user-attachments/assets/0d6f32a5-ff53-416c-abcc-888a020a5eb8" />
+<img width="2560" height="1440" alt="Screenshot (10)" src="https://github.com/user-attachments/assets/a7d33c97-0755-40be-8072-f0c410cd2d25" />
+
+<img width="2560" height="1440" alt="Screenshot (11)" src="https://github.com/user-attachments/assets/8bba87f6-7c2e-4f41-a1e4-dc35187e2a6b" />
+
+<img width="2560" height="1440" alt="Screenshot (12)" src="https://github.com/user-attachments/assets/2584e633-5dfe-4f48-88fc-6cdc2a77a913" />
+
+
+
+## Steg 5 – forbered CLIENT01
 
 Jeg åpnet PowerShell på CLIENT01 for å kontrollere nettverket og DNS.
 
@@ -132,9 +145,12 @@ Det kom en DNS-timeout før svarene, men oppslagene fungerte.
 
 Dette viser at CLIENT01 kan finne domenet fjordtek.test og SERVER01 via DNS.
 
-## Steg 6 – meld CLIENT01 inn i domenet
+## Se skjermbildet nedenfor.
 
-<img width="2560" height="1440" alt="Screenshot (14)" src="https://github.com/user-attachments/assets/7fd9e4da-a908-4865-b9fb-2f0b791dff05" />
+<img width="1870" height="2409" alt="image" src="https://github.com/user-attachments/assets/0d6f32a5-ff53-416c-abcc-888a020a5eb8" />
+
+
+## Steg 6 – meld CLIENT01 inn i domenet
 
 Jeg meldte CLIENT01 inn i domenet fjordtek.test og startet klienten på nytt.
 
@@ -152,11 +168,11 @@ Distinguished Name var CN=CLIENT01,CN=Computers,DC=fjordtek,DC=test.
 
 Begge kommandoene fungerte.
 
+## Se skjermbildet nedenfor.
+
+<img width="2560" height="1440" alt="Screenshot (14)" src="https://github.com/user-attachments/assets/7fd9e4da-a908-4865-b9fb-2f0b791dff05" />
+
 ## Stoppregel – Sjekkpunkt 1
-
-<img width="1870" height="2273" alt="image" src="https://github.com/user-attachments/assets/0aebdb65-e08c-4b56-a5c1-5b72a4a680c9" />
-
-<img width="2560" height="1440" alt="Screenshot (15)" src="https://github.com/user-attachments/assets/5e9efba5-719d-45e1-940c-31920ddac69b" />
 
 Jeg kontrollerte at CLIENT01 kunne finne domenet fjordtek.test og SERVER01.
 
@@ -182,9 +198,15 @@ CLIENT01 er medlem av domenet fjordtek.test og kan finne SERVER01 via DNS.
 
 Stoppregelen for Sjekkpunkt 1 er oppfylt.
 
-## Videre utforskning – sjekkpunkt 1
+## Se skjermbildet nedenfor.
 
-<img width="2560" height="1440" alt="Screenshot (17)" src="https://github.com/user-attachments/assets/776df7d5-91af-43b3-803a-a4f90b96dc66" />
+<img width="1870" height="2273" alt="image" src="https://github.com/user-attachments/assets/0aebdb65-e08c-4b56-a5c1-5b72a4a680c9" />
+
+<img width="2560" height="1440" alt="Screenshot (15)" src="https://github.com/user-attachments/assets/5e9efba5-719d-45e1-940c-31920ddac69b" />
+
+
+
+## Videre utforskning – sjekkpunkt 1
 
 Jeg brukte PowerShell på SERVER01 for å kontrollere domenetjenestene.
 
@@ -208,11 +230,14 @@ IsGlobalCatalog: True
 
 Dette viser at SERVER01 er en domenekontroller og Global Catalog-server.
 
+## Se skjermbildet nedenfor.
+
+<img width="2560" height="1440" alt="Screenshot (17)" src="https://github.com/user-attachments/assets/776df7d5-91af-43b3-803a-a4f90b96dc66" />
+
+
 ## Sjekkpunkt 2 – bygg katalogen
 
 ## Steg 1 – OU-struktur
-
-<img width="2560" height="1440" alt="Screenshot (18)" src="https://github.com/user-attachments/assets/5ecc8d15-292b-4f4b-a430-91a5021be26d" />
 
 Jeg åpnet Active Directory Users and Computers på SERVER01.
 
@@ -234,9 +259,12 @@ Jeg kontrollerte at CLIENT01 vises i riktig OU.
 
 Resultat: OU-strukturen er opprettet, og CLIENT01 ligger i Datamaskiner.
 
-## Steg 2 – brukere
+## Se skjermbildet nedenfor.
 
-<img width="2554" height="1379" alt="image" src="https://github.com/user-attachments/assets/211346d8-a7dd-4fcf-a983-8379f9ad6beb" />
+<img width="2560" height="1440" alt="Screenshot (18)" src="https://github.com/user-attachments/assets/5ecc8d15-292b-4f4b-a430-91a5021be26d" />
+
+
+## Steg 2 – brukere
 
 Jeg opprettet fire testbrukere i Active Directory på SERVER01.
 
@@ -262,13 +290,11 @@ Resultat:
 
 Alle fire brukerne ligger i riktig OU og er bare medlemmer av Domain Users. Ingen av testbrukerne er medlemmer av privilegerte administratorgrupper.
 
+## Se skjermbildet nedenfor.
+
+<img width="2554" height="1379" alt="image" src="https://github.com/user-attachments/assets/211346d8-a7dd-4fcf-a983-8379f9ad6beb" />
+
 ## Steg 3 – globale grupper
-
-<img width="2560" height="1382" alt="image" src="https://github.com/user-attachments/assets/7608e0e9-49ab-49ac-b8ab-c165bccda516" />
-
-<img width="2551" height="1388" alt="image" src="https://github.com/user-attachments/assets/325dcacb-48cf-4e42-a3b7-43aa5ae9aa1e" />
-
-<img width="2560" height="1400" alt="image" src="https://github.com/user-attachments/assets/3007549d-53cb-4bce-86cb-bfe9c11c1b39" />
 
 Jeg opprettet to globale sikkerhetsgrupper i Active Directory på SERVER01.
 
@@ -298,11 +324,17 @@ Resultat:
 
 Begge kommandoene fungerte. Hver gruppe inneholder de to riktige testbrukerne.
 
+## Se skjermbildet nedenfor.
+
+<img width="2560" height="1382" alt="image" src="https://github.com/user-attachments/assets/7608e0e9-49ab-49ac-b8ab-c165bccda516" />
+
+<img width="2551" height="1388" alt="image" src="https://github.com/user-attachments/assets/325dcacb-48cf-4e42-a3b7-43aa5ae9aa1e" />
+
+<img width="2560" height="1400" alt="image" src="https://github.com/user-attachments/assets/3007549d-53cb-4bce-86cb-bfe9c11c1b39" />
+
+
+
 ## Stoppregel – sjekkpunkt 2
-
-<img width="2555" height="1370" alt="image" src="https://github.com/user-attachments/assets/520deca1-33a0-4fc6-9bc2-4b5e9089a454" />
-
-Stoppregel – Sjekkpunkt 2
 
 Jeg har opprettet en OU-struktur i Active Directory.
 
@@ -328,6 +360,11 @@ Jeg kontrollerte gruppemedlemmene med Get-ADGroupMember.
 
 Resultat: OU-strukturen, brukerne og gruppene er opprettet og kontrollert. Stoppregelen for Sjekkpunkt 2 er oppfylt.
 
+## Se skjermbildet nedenfor.
+
+<img width="2555" height="1370" alt="image" src="https://github.com/user-attachments/assets/520deca1-33a0-4fc6-9bc2-4b5e9089a454" />
+
+
 ## Videre utforskning – sjekkpunkt 2
 
 ### Ny avdeling – Økonomi (planlagt)
@@ -343,8 +380,6 @@ Avdelingen er ikke opprettet i Active Directory. Planen kan brukes i prøveeksam
 ## Sjekkpunkt 3 – gruppebasert filtilgang og AGDLP
 
 ## Steg 1 – domenelokale ressursgrupper
-
-<img width="2555" height="1391" alt="image" src="https://github.com/user-attachments/assets/0bc6c5c0-738e-48be-8961-59ddd4e69ad8" />
 
 Jeg opprettet to domenelokale sikkerhetsgrupper i Active Directory:
 
@@ -370,14 +405,12 @@ Resultat:
 
 Begge kommandoene viste riktig global gruppe som medlem av den domenelokale gruppen.
 
+## Se skjermbildet nedenfor.
+
+<img width="2555" height="1391" alt="image" src="https://github.com/user-attachments/assets/0bc6c5c0-738e-48be-8961-59ddd4e69ad8" />
+
+
 ## Steg 2 – opprett og del en ressurs
-
-<img width="1061" height="903" alt="image" src="https://github.com/user-attachments/assets/fde0e835-50e8-45dc-a37d-b7de79147602" />
-
-
-<img width="2560" height="1379" alt="image" src="https://github.com/user-attachments/assets/ba3dc9a9-b5cd-477b-825d-3897004908e6" />
-
-<img width="1018" height="857" alt="image" src="https://github.com/user-attachments/assets/52e93550-ad1b-4f5b-8be7-598637105bf8" />
 
 Jeg opprettet en delt mappe på SERVER01 for å teste gruppebasert filtilgang med AGDLP-prinsippet.
 
@@ -411,9 +444,16 @@ AGDLP:
 
 Account → Global Group → Domain Local Group → Permission
 
-## Steg 3 – test både tillatelse og avslag
+## Se skjermbildet nedenfor.
 
-<img width="1080" height="960" alt="image" src="https://github.com/user-attachments/assets/f4b8c817-f631-4a1e-99c7-58d11eaa1122" />
+<img width="1061" height="903" alt="image" src="https://github.com/user-attachments/assets/fde0e835-50e8-45dc-a37d-b7de79147602" />
+
+<img width="2560" height="1379" alt="image" src="https://github.com/user-attachments/assets/ba3dc9a9-b5cd-477b-825d-3897004908e6" />
+
+<img width="1018" height="857" alt="image" src="https://github.com/user-attachments/assets/52e93550-ad1b-4f5b-8be7-598637105bf8" />
+
+
+## Steg 3 – test både tillatelse og avslag
 
 Jeg testet tilgang til den delte mappen \\SERVER01.fjordtek.test\Felles fra CLIENT01.
 
@@ -433,9 +473,12 @@ Resultat:
 
 Testene viser at gruppebasert tilgang fungerer. Brukere i riktige ressursgrupper får tilgang, mens brukeren uten nødvendig gruppemedlemskap blir avvist.
 
-## Steg 4 – les rettighetskjeden
+## Se skjermbildet nedenfor.
 
-<img width="257" height="742" alt="image" src="https://github.com/user-attachments/assets/a8188fd4-8d09-482e-b8da-24c565baf29d" />
+<img width="1080" height="960" alt="image" src="https://github.com/user-attachments/assets/f4b8c817-f631-4a1e-99c7-58d11eaa1122" />
+
+
+## Steg 4 – les rettighetskjeden
 
 Jeg har brukt AGDLP-prinsippet for å styre tilgangen til den delte mappen Felles på SERVER01.
 
@@ -465,12 +508,12 @@ Konklusjon:
 
 Brukerne får ikke rettigheter direkte. Tilgangen styres gjennom globale grupper og domenelokale ressursgrupper. Dette gjør administrasjon av rettigheter enklere og mer oversiktlig.
 
+## Se skjermbildet nedenfor.
+
+<img width="257" height="742" alt="image" src="https://github.com/user-attachments/assets/a8188fd4-8d09-482e-b8da-24c565baf29d" />
+
+
 ## Stoppregel – sjekkpunkt 3
-
-<img width="1013" height="870" alt="image" src="https://github.com/user-attachments/assets/cadf9fda-a262-4a87-9987-370123319287" />
-
-
-<img width="1080" height="960" alt="image" src="https://github.com/user-attachments/assets/7ab905c9-0a78-44eb-bad8-75a55f999501" />
 
 Positiv test:
 
@@ -491,6 +534,13 @@ support01 er medlem av GG-Support, som er medlem av DL-Felles-Support-RW. Den do
 support03 er bare medlem av Domain Users og mangler medlemskap i gruppene som gir tilgang.
 
 Dette viser at AGDLP-prinsippet fungerer som forventet.
+
+## Se skjermbildet nedenfor.
+
+<img width="1013" height="870" alt="image" src="https://github.com/user-attachments/assets/cadf9fda-a262-4a87-9987-370123319287" />
+
+<img width="1080" height="960" alt="image" src="https://github.com/user-attachments/assets/7ab905c9-0a78-44eb-bad8-75a55f999501" />
+
 
 ### Videre utforskning – Sjekkpunkt 3
 
@@ -517,12 +567,6 @@ Jeg har dokumentert rettighetene for Felles-mappen på SERVER01 og testet at en 
 ## Sjekkpunkt 4 – Group Policy og sentral administrasjon
 
 ## Steg 1 – lag en tydelig GPO
-
-<img width="2556" height="1366" alt="image" src="https://github.com/user-attachments/assets/dc61a6c7-c1d4-4d06-9beb-bbaa4747b9b2" />
-
-<img width="1056" height="884" alt="image" src="https://github.com/user-attachments/assets/4de37cf8-09a6-498c-8cd1-0662cb6c7709" />
-
-<img width="1052" height="915" alt="image" src="https://github.com/user-attachments/assets/fb27e76f-1381-4b89-93a8-9a17a524186c" />
 
 Jeg opprettet en Group Policy Object (GPO) på SERVER01 for å administrere CLIENT01 sentralt.
 
@@ -552,9 +596,15 @@ gpresult /r /scope computer – viser at GPO-CLIENT01-Sikkerhet er brukt.
 
 reg query – viser InactivityTimeoutSecs = 0x258.
 
-## Steg 2 – verifiser fra klienten
+## Se skjermbildet nedenfor.
 
-<img width="1071" height="907" alt="image" src="https://github.com/user-attachments/assets/b3ee3edd-64e2-4b65-a6c5-ca814943e2e0" />
+<img width="2556" height="1366" alt="image" src="https://github.com/user-attachments/assets/dc61a6c7-c1d4-4d06-9beb-bbaa4747b9b2" />
+
+<img width="1056" height="884" alt="image" src="https://github.com/user-attachments/assets/4de37cf8-09a6-498c-8cd1-0662cb6c7709" />
+
+<img width="1052" height="915" alt="image" src="https://github.com/user-attachments/assets/fb27e76f-1381-4b89-93a8-9a17a524186c" />
+
+## Steg 2 – verifiser fra klienten
 
 Jeg kontrollerte Group Policy på CLIENT01.
 
@@ -580,13 +630,13 @@ Ved feil kontrolleres:
 
 DNS → riktig bruker/maskin → riktig OU → GPO-link → User/Computer Configuration → gpresult.
 
+## Se skjermbildet nedenfor.
+
+<img width="1071" height="907" alt="image" src="https://github.com/user-attachments/assets/b3ee3edd-64e2-4b65-a6c5-ca814943e2e0" />
+
+
+
 ## Steg 3 – se på kontosikkerhet
-
-<img width="2558" height="1378" alt="image" src="https://github.com/user-attachments/assets/b534ff41-3e2e-401b-839d-d5315eef7636" />
-
-<img width="2553" height="1374" alt="image" src="https://github.com/user-attachments/assets/9321c462-e5c3-43ba-b5cb-4eb018726c24" />
-
-<img width="2547" height="1355" alt="image" src="https://github.com/user-attachments/assets/717226c8-6180-4d15-a77c-a61fefe1b2bd" />
 
 Jeg undersøkte domenets passordpolicy, kontolåsepolicy og medlemskap i Domain Admins på SERVER01.
 
@@ -626,9 +676,16 @@ Dette støtter prinsippet om minste privilegium, der brukere bare skal ha rettig
 
 Ingen policyverdier ble endret.
 
-## Stoppregel – sjekkpunkt 4
+## Se skjermbildet nedenfor.
 
-<img width="1031" height="892" alt="image" src="https://github.com/user-attachments/assets/810eced7-2943-4fd8-84d5-2c37790352df" />
+<img width="2558" height="1378" alt="image" src="https://github.com/user-attachments/assets/b534ff41-3e2e-401b-839d-d5315eef7636" />
+
+<img width="2553" height="1374" alt="image" src="https://github.com/user-attachments/assets/9321c462-e5c3-43ba-b5cb-4eb018726c24" />
+
+<img width="2547" height="1355" alt="image" src="https://github.com/user-attachments/assets/717226c8-6180-4d15-a77c-a61fefe1b2bd" />
+
+
+## Stoppregel – sjekkpunkt 4
 
 Jeg opprettet GPO-en GPO-CLIENT01-Sikkerhet på SERVER01 og koblet den til OU-en Bedrift → Datamaskiner.
 
@@ -652,9 +709,11 @@ GPO-en er verifisert fra CLIENT01, og betydningen av riktig OU-plassering er for
 
 Stoppregelen for Sjekkpunkt 4 er oppfylt.
 
-## Videre utforskning – sjekkpunkt 4
+## Se skjermbildet nedenfor.
 
-<img width="1038" height="893" alt="image" src="https://github.com/user-attachments/assets/fac20538-d63f-40e4-a814-e2198446e1d5" />
+<img width="1031" height="892" alt="image" src="https://github.com/user-attachments/assets/810eced7-2943-4fd8-84d5-2c37790352df" />
+
+## Videre utforskning – sjekkpunkt 4
 
 Jeg opprettet en HTML-rapport på CLIENT01 med kommandoen:
 
@@ -674,14 +733,14 @@ Gruppepolicybehandlingen viste status «Vellykket».
 
 HTML-rapporten bekrefter at GPO-en gjelder for CLIENT01.
 
+## Se skjermbildet nedenfor.
+
+<img width="1038" height="893" alt="image" src="https://github.com/user-attachments/assets/fac20538-d63f-40e4-a814-e2198446e1d5" />
+
 
 ## Sjekkpunkt 5 – logging, sikkerhet og systematisk feilsøking
 
 ## Steg 1 – Event Viewer
-
-<img width="1038" height="885" alt="image" src="https://github.com/user-attachments/assets/45a5e992-eb1d-4a96-8664-7005f45b6387" />
-
-<img width="1047" height="873" alt="image" src="https://github.com/user-attachments/assets/4c6f034b-257e-453f-9c71-8c0a3376917d" />
 
 Jeg undersøkte sikkerhetslogger på både SERVER01 og CLIENT01.
 
@@ -719,9 +778,13 @@ Sikkerhetsloggen viste hvilken konto som låste opp Windows-økten, når hendels
 
 Event Viewer gir sporbarhet og er nyttig ved sikkerhetskontroll og systematisk feilsøking.
 
-## Steg 2 – enkel sikkerhetskontroll
+## Se skjermbildet nedenfor.
 
-<img width="1113" height="1064" alt="image" src="https://github.com/user-attachments/assets/43a93d7b-1da0-4107-a5c5-364c47514c0f" />
+<img width="1038" height="885" alt="image" src="https://github.com/user-attachments/assets/45a5e992-eb1d-4a96-8664-7005f45b6387" />
+
+<img width="1047" height="873" alt="image" src="https://github.com/user-attachments/assets/4c6f034b-257e-453f-9c71-8c0a3376917d" />
+
+## Steg 2 – enkel sikkerhetskontroll
 
 Medlemskap i privilegerte grupper
 
@@ -739,9 +802,12 @@ Vurdering av funn
 
 Jeg anbefaler å endre kontolåsepolicyen slik at brukerkontoer låses midlertidig etter for eksempel fem mislykkede påloggingsforsøk. Dette kan redusere risikoen for passordangrep. Jeg dokumenterer funnet og anbefalingen uten å endre innstillingene før det er godkjent.
 
+## Se skjermbildet nedenfor.
+
+<img width="1113" height="1064" alt="image" src="https://github.com/user-attachments/assets/43a93d7b-1da0-4107-a5c5-364c47514c0f" />
+
 ## Steg 3 – kontrollert feil
 
-<img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/0285239e-02f6-4195-924d-0392e59a189b" />
 Figur: Feilsøking av simulert DNS-feil på CLIENT01, før og etter bruk av riktig DNS-server.
 
 Jeg valgte å simulere en DNS-feil på CLIENT01 ved hjelp av PowerShell.
@@ -767,9 +833,11 @@ Jeg utførte DNS-oppslaget på nytt. Oppslaget returnerte IP-adressene 192.168.1
 Konklusjon:
 Den simulerte DNS-feilen ble løst ved å bruke riktig DNS-server i testen. Nettverksinnstillingene på CLIENT01 ble ikke endret.
 
-## Stoppregel – sjekkpunkt 5
+## Se skjermbildet nedenfor.
 
-<img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/2760b788-aab3-4d8f-905d-2b1ee0933b5a" />
+<img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/0285239e-02f6-4195-924d-0392e59a189b" />
+
+## Stoppregel – sjekkpunkt 5
 
 Jeg har gjennomført og dokumentert følgende:
 
@@ -781,13 +849,12 @@ Systematisk feilsøking av en simulert DNS-feil på CLIENT01.
 
 Feilsøkingen ble dokumentert med symptom, hypotese, test, funn, løsning og ny test. Den nye testen bekreftet at navneoppslaget fungerte med riktig DNS-server, selv om en innledende timeout fortsatt ble vist. Nettverksinnstillingene ble ikke endret.
 
+## Se skjermbildet nedenfor.
+
+<img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/2760b788-aab3-4d8f-905d-2b1ee0933b5a" />
+
+
 ## Videre utforskning – sjekkpunkt 5
-
-<img width="2549" height="1377" alt="image" src="https://github.com/user-attachments/assets/5fd87ba7-d21b-4bc2-8139-c843a454bc57" />
-
-<img width="2540" height="1401" alt="image" src="https://github.com/user-attachments/assets/2cdd5894-4b7e-4ef0-ad3b-a7bef46e108b" />
-
-<img width="1047" height="866" alt="image" src="https://github.com/user-attachments/assets/9824395c-555d-4d27-a432-2c79bef4254d" />
 
 Get-WinEvent – filtrering av hendelser
 
@@ -829,18 +896,21 @@ Konklusjon
 
 Gjennom disse oppgavene har jeg fått erfaring med filtrering av sikkerhetslogger, rapportering av brukerkontoer og systematisk feilsøking. Jeg har også dokumentert hvordan en kontrollert DNS-feil kan undersøkes og testes på nytt uten å endre systemets nettverksinnstillinger.
 
+## Se skjermbildet nedenfor.
+
+<img width="2549" height="1377" alt="image" src="https://github.com/user-attachments/assets/5fd87ba7-d21b-4bc2-8139-c843a454bc57" />
+
+<img width="2540" height="1401" alt="image" src="https://github.com/user-attachments/assets/2cdd5894-4b7e-4ef0-ad3b-a7bef46e108b" />
+
+<img width="1047" height="866" alt="image" src="https://github.com/user-attachments/assets/9824395c-555d-4d27-a432-2c79bef4254d" />
+
+
 
 ## Sjekkpunkt 6 – kontrollert restart og helsesjekk
 
 ## Steg 1 – dokumenter status før restart
 
-<img width="1031" height="896" alt="image" src="https://github.com/user-attachments/assets/44e4aa12-d020-4aa7-9183-c2511711ead7" />
-
-<img width="1031" height="880" alt="image" src="https://github.com/user-attachments/assets/1beed88e-c14a-4e66-9271-de7c40743813" />
-
-<img width="1057" height="878" alt="image" src="https://github.com/user-attachments/assets/4c84672e-f9e1-4e4e-b73f-6f1a9072dd9a" />
-
-eg kontrollerte DNS, domenepålogging, filressurs og GPO på CLIENT01 før omstart av SERVER01.
+Jeg kontrollerte DNS, domenepålogging, filressurs og GPO på CLIENT01 før omstart av SERVER01.
 
 DNS:
 
@@ -862,7 +932,118 @@ Resultat:
 
 Alle fire kontrollene er gjennomført før omstart. DNS-oppslaget fungerte til tross for en timeout i starten. Jeg har dokumentert resultatene med skjermbilder, slik at jeg kan sammenligne status før og etter omstart av SERVER01.
 
+## Se skjermbildet nedenfor.
+
+<img width="1031" height="896" alt="image" src="https://github.com/user-attachments/assets/44e4aa12-d020-4aa7-9183-c2511711ead7" />
+
+<img width="1031" height="880" alt="image" src="https://github.com/user-attachments/assets/1beed88e-c14a-4e66-9271-de7c40743813" />
+
+<img width="1057" height="878" alt="image" src="https://github.com/user-attachments/assets/4c84672e-f9e1-4e4e-b73f-6f1a9072dd9a" />
+
+
 ## Steg 2 – restart SERVER01
+
+Jeg kontrollerte først servernavnet med kommandoen hostname. Resultatet viste SERVER01.
+
+Deretter brukte jeg kommandoen Restart-Computer i PowerShell for å starte serveren kontrollert på nytt.
+
+Jeg ventet til serveren hadde startet opp igjen og logget inn som Administrator.
+
+Server Manager åpnet seg etter omstart. Jeg installerte ikke noe på nytt og endret ingen konfigurasjoner.
+
+Resultat: SERVER01 startet opp igjen, og jeg kunne logge inn. Serveren er klar for videre helsesjekk.
+
+## Se skjermbildet nedenfor.
+
+<img width="1080" height="1440" alt="image" src="https://github.com/user-attachments/assets/64e3461b-a44b-4829-9ff8-0f42fffeb722" />
+
+<img width="2550" height="1376" alt="image" src="https://github.com/user-attachments/assets/39fb43f0-3952-4429-86df-341651bd74b0" />
+
+
+## Steg 3 – helsesjekk etter restart
+
+Steg 3 – Helsesjekk etter restart
+
+Etter at SERVER01 startet på nytt, kontrollerte jeg at serveren og klienten fortsatt fungerte.
+
+IP-adresse: SERVER01 hadde fortsatt IP-adressene 192.168.1.104 og 172.22.50.1.
+
+DNS-tjenesten: Jeg brukte Get-Service DNS. Status var Running.
+
+Active Directory: Jeg brukte Get-Service NTDS. Status var Running.
+
+DNS-oppslag: Jeg brukte nslookup server01.fjordtek.test på CLIENT01. Jeg fikk riktig IP-adresse, 192.168.1.104, selv om det først kom en timeout.
+
+Domenepålogging: Jeg kunne logge inn på CLIENT01 med domenebrukeren adm02.
+
+Filressurs: Jeg åpnet \\SERVER01\Felles og kunne fortsatt se mappen Test-Support01.
+
+GPO: Jeg kjørte gpupdate /force og gpresult /r /scope computer. Både GPO-CLIENT01-Sikkerhet og Default Domain Policy var brukt på CLIENT01. Gruppepolicyen ble oppdatert klokken 15:01:48 etter omstart.
+
+Resultatene viser at de viktigste funksjonene fortsatt fungerer etter omstart. DNS-oppslaget viste en timeout, men returnerte riktig IP-adresse. Jeg trengte ikke å bygge opp eller konfigurere miljøet på nytt.
+
+## Se skjermbildet nedenfor.
+
+<img width="2557" height="1395" alt="image" src="https://github.com/user-attachments/assets/1fd8db09-f1b2-433a-a7c3-e6ce840b3b9d" />
+
+<img width="1040" height="899" alt="image" src="https://github.com/user-attachments/assets/6f0304c1-c483-4d1b-be03-e89ed62748e1" />
+
+<img width="1026" height="849" alt="image" src="https://github.com/user-attachments/assets/0b90b519-15c9-4dbb-b125-00d79f64ce01" />
+
+<img width="1029" height="894" alt="image" src="https://github.com/user-attachments/assets/38e420d8-ecd0-48c7-9d7f-f66eeb50f6fd" />
+
+<img width="1047" height="875" alt="image" src="https://github.com/user-attachments/assets/6920d745-30f1-4962-b134-8bfe74697f25" />
+
+## Stoppregel – sjekkpunkt 6
+
+Etter omstart av SERVER01 kontrollerte jeg at grunnmiljøet fortsatt fungerte. DNS, Active Directory, domenepålogging, filressurs og gruppepolicy fungerte etter omstart.
+
+DNS-oppslaget viste en timeout, men returnerte riktig IP-adresse. Dette skjedde også før omstart.
+
+Jeg trengte ikke å bygge opp domenet, gruppene eller policyene på nytt.
+
+Stoppregelen er derfor oppfylt.
+
+## Videre utforskning – sjekkpunkt 6
+
+PowerShell-sjekkliste og oppstartstype
+
+Jeg laget en enkel sjekkliste i PowerShell for å sjekke viktige tjenester på SERVER01.
+
+Først brukte jeg denne kommandoen for å sjekke status:
+
+Get-Service DNS, NTDS, Netlogon, KDC, LanmanServer | Select-Object Name, DisplayName, Status
+
+Deretter brukte jeg denne kommandoen for å sjekke oppstartstype:
+
+Get-Service DNS, NTDS, Netlogon, KDC, LanmanServer | Select-Object Name, Status, StartType
+
+Alle fem tjenestene hadde status Running og oppstartstype Automatic.
+
+DNS: Hjelper klientene med å finne serveren.
+
+NTDS: Gjør at Active Directory og domenet fungerer.
+
+Netlogon: Hjelper brukerne med å logge inn på domenet.
+
+KDC: Kontrollerer identiteten til brukerne med Kerberos.
+
+LanmanServer: Gir tilgang til delte mapper.
+
+Disse tjenestene bør starte automatisk slik at systemet fungerer etter en omstart. Da slipper administratoren å starte tjenestene manuelt.
+
+Jeg trengte ikke å endre noe fordi alle tjenestene allerede kjørte og var satt til Automatic.
+
+## Se skjermbildet nedenfor.
+
+<img width="2552" height="1396" alt="image" src="https://github.com/user-attachments/assets/4d08e75a-d113-4583-9607-1e39d5cf8711" />
+
+
+
+
+
+
+
 
 
 
