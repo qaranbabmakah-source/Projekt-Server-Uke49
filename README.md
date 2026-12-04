@@ -448,7 +448,7 @@ Dette har jeg gjort:
 
 Opprettet mappen C:\Felles på SERVER01.
 
-Delt mappen på nettverket som \\SERVER01\Felles.
+Delt mappen på nettverket som `\\SERVER01\Felles`.
 
 Opprettet og brukt domenelokale sikkerhetsgrupper:
 
@@ -485,7 +485,7 @@ Account → Global Group → Domain Local Group → Permission
 
 ## Steg 3 – test både tillatelse og avslag
 
-Jeg testet tilgang til den delte mappen \\SERVER01.fjordtek.test\Felles fra CLIENT01.
+Jeg testet tilgang til den delte mappen `\\SERVER01.fjordtek.test\Felles` fra CLIENT01.
 
 Tillatt tilgang:
 
@@ -514,7 +514,7 @@ Jeg har brukt AGDLP-prinsippet for å styre tilgangen til den delte mappen Felle
 
 Rettighetskjede for Support:
 
-support01 → GG-Support → DL-Felles-Support-RW → Modify → \\SERVER01.fjordtek.test\Felles
+support01 → GG-Support → DL-Felles-Support-RW → Modify → `\\SERVER01.fjordtek.test\Felles`
 
 Account: support01 er en domenebruker i fjordtek.test.
 
@@ -524,11 +524,11 @@ Domain Local Group: DL-Felles-Support-RW er ressursgruppen som får tilgang til 
 
 Permission: DL-gruppen har Change og Read som delingstillatelser og Modify som NTFS-tillatelse.
 
-Delt mappe: Felles ligger på SERVER01 og er tilgjengelig via \\SERVER01.fjordtek.test\Felles.
+Delt mappe: Felles ligger på SERVER01 og er tilgjengelig via `\\SERVER01.fjordtek.test\Felles`.
 
 Rettighetskjede for Administrasjon:
 
-adm03 → GG-Administrasjon → DL-Felles-Administrasjon-RW → Modify → \\SERVER01.fjordtek.test\Felles
+adm03 → GG-Administrasjon → DL-Felles-Administrasjon-RW → Modify → `\\SERVER01.fjordtek.test\Felles`
 
 Test av tilgang:
 
@@ -1007,7 +1007,6 @@ Resultat: SERVER01 startet opp igjen, og jeg kunne logge inn. Serveren er klar f
 
 ## Steg 3 – helsesjekk etter restart
 
-Steg 3 – Helsesjekk etter restart
 
 Etter at SERVER01 startet på nytt, kontrollerte jeg at serveren og klienten fortsatt fungerte.
 
@@ -1110,11 +1109,35 @@ Backup er viktig fordi jeg kan gjenopprette systemet hvis noe går galt under en
 
 Jeg har oppdatert arkitekturdiagrammet slik at det viser miljøet jeg har bygget. Diagrammet viser SERVER01, CLIENT01, nettverket, IP-adressene, domenet og de viktigste tjenestene.
 
-Jeg har også satt av plass til webserver og database, som kommer i prøveeksamen.
-
 ## Se skjermbildet nedenfor.
 
 <img width="582" height="1072" alt="image" src="https://github.com/user-attachments/assets/4525509a-e7c2-4c28-86ee-a5bfe67539cd" />
+
+### Sluttkontroll av grunnprosjektet
+
+Jeg har gjennomført en sluttkontroll av servermiljøet.
+
+- SERVER01 har faste IP-adresser.
+- Active Directory og DNS fungerer.
+- CLIENT01 er medlem av domenet fjordtek.test.
+- OU-er, brukere og sikkerhetsgrupper er organisert.
+- Filtilgang styres gjennom AGDLP-prinsippet.
+- Positiv og negativ tilgangstest er gjennomført.
+- Group Policy er verifisert på CLIENT01.
+- Sikkerhetskontroll og loggkontroll er gjennomført.
+- DNS-feilen er feilsøkt og løst.
+- Forward og reverse DNS-oppslag er testet uten timeout.
+- Grunnmiljøet fungerer etter kontrollert restart.
+
+### Konklusjon
+
+Jeg har bygget, konfigurert, testet og dokumentert et fungerende Windows Server-miljø.
+
+Gjennom prosjektet har jeg lært å administrere Active Directory, DNS, nettverk, sikkerhetsgrupper, filtilgang og Group Policy. Jeg har også lært å feilsøke problemer systematisk og kontrollere resultatene etter endringer.
+
+Jeg har oppdatert arkitekturdiagrammet og satt av plass til webserver og database. Disse tjenestene er ikke installert ennå.
+
+Grunnprosjektet er klart for videre arbeid i prøveeksamen.
 
 
 
