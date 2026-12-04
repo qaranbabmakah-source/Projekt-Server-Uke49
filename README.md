@@ -314,6 +314,8 @@ Jeg kontrollerte brukerne og OU-plasseringen med Get-ADUser.
 
 Deretter brukte jeg Get-ADPrincipalGroupMembership for å kontrollere gruppemedlemskap.
 
+Jeg brukte også to ekstra testbrukere, adm03 og support03, til å gjennomføre positive og negative tilgangstester i sjekkpunkt 3. Formålet var å kontrollere at brukerne fikk riktig tilgang basert på gruppemedlemskap.
+
 Resultat:
 
 Alle fire brukerne ligger i riktig OU og er bare medlemmer av Domain Users. Ingen av testbrukerne er medlemmer av privilegerte administratorgrupper.
