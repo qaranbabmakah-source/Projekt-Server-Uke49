@@ -8,22 +8,16 @@
 
 <img width="212" height="452" alt="image" src="https://github.com/user-attachments/assets/68563b16-196a-43ab-9094-18352e368c31" />
 
-
 ### Nettverksplan
 
-Servernavn:** SERVER01
-
-Klientnavn:** CLIENT01
-
-Domenenavn:** fjordtek.test
-
-Intern IP-adresse:** 172.22.50.1
-
-Ekstern IP-adresse:** 192.168.1.104
-
-Subnettmaske:** 255.255.255.0
-
-Gateway:** 192.168.1.1
+- **Servernavn:** SERVER01
+- **Klientnavn:** CLIENT01
+- **Domenenavn:** fjordtek.test
+- **Intern IP-adresse:** 172.22.50.1
+- **Ekstern IP-adresse:** 192.168.1.104
+- **Subnettmaske:** 255.255.255.0
+- **Gateway:** 192.168.1.1
+- **DNS-server for CLIENT01:** 192.168.1.104
 
 ### Serverroller og klient
 
@@ -158,6 +152,30 @@ Dette viser at CLIENT01 kan finne domenet fjordtek.test og SERVER01 via DNS.
 ## Se skjermbildet nedenfor.
 
 <img width="1870" height="2409" alt="image" src="https://github.com/user-attachments/assets/0d6f32a5-ff53-416c-abcc-888a020a5eb8" />
+
+## Oppfølging av DNS-feil 
+
+Jeg undersøkte hvorfor nslookup viste DNS-timeout og «Server: Unknown».
+
+Jeg oppdaget at SERVER01 manglet en Reverse Lookup Zone og en PTR-record.
+
+Jeg opprettet en Active Directory-integrert Reverse Lookup Zone for nettverket 192.168.1.0/24 og valgte kun sikre dynamiske oppdateringer.
+
+Deretter opprettet jeg en PTR-record som kobler IP-adressen 192.168.1.104 til server01.fjordtek.test.
+
+Jeg testet DNS på CLIENT01 med følgende kommandoer:
+
+nslookup 192.168.1.104
+
+nslookup server01.fjordtek.test
+
+Begge testene fungerte uten timeout. DNS-serverens navn vises nå riktig, og både forward og reverse DNS-oppslag fungerer i testen.
+
+Resultatet viser at DNS-feilen ble løst.
+
+## Se skjermbildet nedenfor.
+
+<img width="1047" height="856" alt="image" src="https://github.com/user-attachments/assets/9b799213-2365-441d-a7e0-46a7d7d1187e" />
 
 
 ## Steg 6 – meld CLIENT01 inn i domenet
@@ -845,6 +863,22 @@ Den simulerte DNS-feilen ble løst ved å bruke riktig DNS-server i testen. Nett
 ## Se skjermbildet nedenfor.
 
 <img width="1035" height="884" alt="image" src="https://github.com/user-attachments/assets/0285239e-02f6-4195-924d-0392e59a189b" />
+
+### Videre feilsøking og løsning 
+
+**Symptom:** DNS-oppslag viste timeout og «Server: Unknown».
+
+**Hypotese:** SERVER01 manglet Reverse Lookup Zone eller PTR-record.
+
+**Test:** Jeg brukte nslookup på CLIENT01 og undersøkte DNS Manager på SERVER01.
+
+**Funn:** Reverse Lookup Zones var tom.
+
+**Løsning:** Jeg opprettet en Reverse Lookup Zone og en PTR-record for 192.168.1.104 med vertsnavnet server01.fjordtek.test.
+
+**Retest:** Jeg testet både forward og reverse DNS-oppslag på CLIENT01. Begge testene fungerte uten timeout.
+
+**Konklusjon:** DNS-feilen ble løst i begge testene. Jeg har gjennomført systematisk feilsøking fra symptom til løsning og retest.
 
 ## Stoppregel – sjekkpunkt 5
 
